@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>台北座標互動地圖（更新版）</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <style>
+    #map { height: 100vh; width: 100%; }
+    .map-label {
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <script>
+    const map = L.map('map');
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    const points = [
+  ["14132",24.911077037874,121.550272525205],
+["15692",24.9027366983464,121.551548911832],
+["14134",24.9099126315245,121.550936025324],
+["14254",24.9116349903248,121.55002505416],
+["15224",24.9008358647525,121.549854738815],
+["15394",24.9122757421914,121.545666967652],
+["15195",24.9136985479925,121.539029436962],
+["15295",24.9088684946905,121.552061367651],
+["15686",24.9120173897213,121.54610635416],
+["15776",24.9091723099589,121.551841509979],
+["14058",24.914268364509,121.53971342347],
+["14698",24.9004988188952,121.549940311832],
+["14778",24.9015728433675,121.550568867651],
+["14848",24.9029618666279,121.552282611833],
+["15128",24.897154208473,121.547436281143],
+["14639",24.9012277753012,121.55387362347],
+["15149",24.8987117474297,121.552060109979],
+["15010",24.9100682313033,121.548182509979],
+
+
+
+
+    ];
+
+    // 加上所有標記
+    const markers = [];
+    points.forEach(([name, lat, lon]) => {
+      const marker = L.marker([lat, lon])
+        .addTo(map)
+        .bindTooltip(name, { permanent: true, direction: 'top', offset: [0, -10], className: 'map-label' });
+      markers.push([lat, lon]);
+    });
+
+    // 自動縮放到所有標記範圍
+    map.fitBounds(L.latLngBounds(markers));
+  </script>
+</body>
+</html>
